@@ -1,0 +1,139 @@
+/*
+ * Visual Direction: Telemetry Ledger
+ * Palette: Cool-slate tinted OKLCH neutrals + single deep blueprint blue accent (#0F4C81)
+ * Typography: Plus Jakarta Sans (UI/Display) + JetBrains Mono (telemetry/headers/code)
+ * Layout: Left-aligned split workbench above the fold, separated by 1px hairline rules
+ * Memorable Principle: Live proportional quota headroom and multi-turn context burn ledger
+ */
+
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-canvas: oklch(98.2% 0.004 242);
+  --color-surface: oklch(100% 0 0);
+  --color-well: oklch(95.6% 0.006 242);
+  --color-well-hover: oklch(92.8% 0.008 242);
+
+  --color-ink: oklch(20.5% 0.014 248);
+  --color-ink-secondary: oklch(34% 0.014 248);
+  --color-muted: oklch(48% 0.012 248);
+  --color-subtle: oklch(60% 0.01 245);
+
+  --color-border: oklch(89.5% 0.008 242);
+  --color-border-strong: oklch(81% 0.012 244);
+
+  --color-accent: oklch(42% 0.11 248);
+  --color-accent-hover: oklch(35.5% 0.11 248);
+  --color-accent-soft: oklch(94.5% 0.022 248);
+  --color-accent-border: oklch(80% 0.055 248);
+  --color-accent-ink: oklch(99% 0.003 248);
+
+  --color-ok: oklch(47% 0.12 155);
+  --color-ok-soft: oklch(95% 0.025 155);
+  --color-ok-border: oklch(82% 0.06 155);
+
+  --color-warn: oklch(56% 0.14 72);
+  --color-warn-soft: oklch(96% 0.03 78);
+  --color-warn-border: oklch(84% 0.075 75);
+
+  --color-danger: oklch(49% 0.17 24);
+  --color-danger-soft: oklch(95.5% 0.025 24);
+  --color-danger-border: oklch(83% 0.075 24);
+
+  --radius-none: 0px;
+  --radius-inner: 6px;
+  --radius-mid: 8px;
+  --radius-outer: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-none: none;
+  --shadow-control: 0 1px 2px oklch(20% 0.015 248 / 0.06);
+  --shadow-overlay: 0 8px 24px -4px oklch(20% 0.02 248 / 0.12), 0 2px 6px -1px oklch(20% 0.015 248 / 0.06);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --primary: var(--color-accent);
+  --muted: var(--color-muted);
+  --border: var(--color-border);
+  --ring: var(--color-accent);
+  --destructive: var(--color-danger);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@keyframes shake-inline {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.animate-shake {
+  animation: shake-inline 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-popover {
+  animation: popover-in 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
