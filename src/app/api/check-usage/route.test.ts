@@ -3,7 +3,7 @@ import { POST as checkUsagePost } from "./route";
 import { GET as healthzGet } from "@/app/api/healthz/route";
 import { POST as exportPost } from "@/app/api/export/route";
 import { STARTER_PRESETS } from "@/lib/presets";
-import { resetMemoryRateLimiter } from "@/lib/rate-limit";
+import { checkApiRateLimit, resetMemoryRateLimiter } from "@/lib/rate-limit";
 
 function makeJsonRequest(url: string, body: unknown, ip = "127.0.0.1"): Request {
   return new Request(url, {
@@ -132,5 +132,17 @@ describe("API integration: /api/check-usage, /api/export, /api/healthz", () => {
     expect(icsRes.headers.get("content-type")).toContain("text/calendar");
     const icsText = await icsRes.text();
     expect(icsText).toContain("BEGIN:VCALENDAR");
+  });
+
+  it("enforces sliding-window rate limit after burst threshold", async () => {
+    const key = "burst-client";
+    for (let i = 0; i < 3; i++) {
+      const ok = await checkApiRateLimit(key, 3, 60_000);
+      expect(ok.allowed).toBe(true);
+    }
+    const blocked = await checkApiRateLimit(key, 3, 60_000);
+    expect(blocked.allowed).toBe(false);
+    expect(blocked.remaining).toBe(0);
+    expect(blocked.retryAfterSeconds).toBeGreaterThan(0);
   });
 });
